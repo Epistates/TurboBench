@@ -386,7 +386,7 @@ mod tests {
         // p50 with interpolation: rank = 0.5*1 = 0.5, interp(1000,3000,0.5) = 2000
         assert!((stats.p50_ms - 2.0).abs() < f64::EPSILON);
         // Sample std_dev for [1000,3000]: sqrt((1e6+1e6)/1) = sqrt(2e6) ≈ 1414.21 us = 1.414 ms
-        assert!((stats.std_dev_ms - 1.4142135623730951).abs() < 0.001);
+        assert!((stats.std_dev_ms - std::f64::consts::SQRT_2).abs() < 0.001);
     }
 
     #[test]
